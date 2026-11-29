@@ -342,8 +342,6 @@ p.photo-credit a:hover {
   .countdown-num{font-size:clamp(1.3rem,7vw,1.8rem);}
   .countdown-label{font-size:0.42rem;}
 
-  .film-strip{display:none;}
-
   .page{padding:5rem 0 3.5rem;}
   .page-inner{padding:0 1.1rem;}
   .section-title{font-size:clamp(2rem,10vw,3rem);}
@@ -394,6 +392,7 @@ p.photo-credit a:hover {
     <a onclick="show('story')">Story</a>
     <a onclick="show('schedule')">Schedule</a>
     <a onclick="show('travel')">Travel</a>
+    <a onclick="show('faq')">FAQ</a>
     <a onclick="show('photos')">Gallery</a>
     <a onclick="show('rsvp')">RSVP</a>
   </div>
@@ -558,6 +557,62 @@ p.photo-credit a:hover {
   </div>
 </section>
 
+<!-- ===== FAQ ===== -->
+<section id="faq">
+  <div class="page">
+    <div class="page-inner">
+      <span class="section-label">Good to know</span>
+      <h2 class="section-title">FAQ</h2>
+      <p class="section-zh">常見問題</p>
+      <div class="section-image">
+        <img src="images/other1.jpg">
+      </div>
+      <div class="travel-grid">
+        <div class="travel-card">
+          <h3>When and where is the wedding?</h3>
+          <p>Saturday, June 5, 2027 at The Pearle Hotel &amp; Spa, 3 Elizabeth St, Burlington, Ontario.</p>
+          <p class="zh-small">婚禮將於2027年6月5日（星期六）在安大略省伯靈頓的 The Pearle Hotel &amp; Spa 舉行。</p>
+        </div>
+        <div class="travel-card">
+          <h3>What time should I arrive?</h3>
+          <p>Doors open at 4:00 pm and the ceremony begins at 5:00 pm. Please arrive early enough to find your seat in the ceremony hall.</p>
+          <p class="zh-small">下午4:00開始入場，儀式於下午5:00開始。請提早到達並入座。</p>
+        </div>
+        <div class="travel-card">
+          <h3>How do I RSVP?</h3>
+          <p>Use the personalized link we sent you and reply by March 1, 2027. If you can't find your link, please get in touch and we'll resend it.</p>
+          <p class="zh-small">請使用我們寄給您的專屬連結，並於2027年3月1日前回覆。如找不到連結，請聯絡我們，我們會再次發送。</p>
+        </div>
+        <div class="travel-card">
+          <h3>Can I bring a guest?</h3>
+          <p>Your RSVP link shows how many seats are reserved for you. If you're bringing others, you'll enter their names, emails and dietary needs on the form.</p>
+          <p class="zh-small">您的專屬連結會顯示為您預留的席位數目。如有同行賓客，請在表格內填寫他們的姓名、電郵及飲食需求。</p>
+        </div>
+        <div class="travel-card">
+          <h3>What about dietary restrictions?</h3>
+          <p>Let us know about any allergies or dietary requirements in the RSVP form, for yourself and each guest you bring.</p>
+          <p class="zh-small">如有任何過敏或飲食需求，請在回覆表格中註明，包括您及每位同行賓客。</p>
+        </div>
+        <div class="travel-card">
+          <h3>Where do I park?</h3>
+          <p>Valet and self-parking are both available on-site at the hotel.</p>
+          <p class="zh-small">酒店設有代客泊車及自助停車服務。</p>
+        </div>
+        <div class="travel-card">
+          <h3>What language will the ceremony be in?</h3>
+          <p>The ceremony is bilingual, with readings in English and Mandarin/Cantonese.</p>
+          <p class="zh-small">婚禮儀式為雙語，包含英語及普通話／粵語誦讀。</p>
+        </div>
+        <div class="travel-card">
+          <h3>What should I wear?</h3>
+          <p>Cocktail attire. Please dress to celebrate!</p>
+          <p class="zh-small">建議穿著雞尾酒會服裝，盡情打扮慶祝吧！</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== RSVP ===== -->
 <section id="rsvp">
   <div class="page">
@@ -569,7 +624,7 @@ p.photo-credit a:hover {
         <img src="images/story2.jpg">
       </div>
       <div class="rsvp-wrap">
-        <div id="rsvp-blocked">
+        <div id="rsvp-blocked" style="display:none;">
           <p style="color:var(--amber); font-size:0.85rem; text-decoration: underline;">
             Please use your personalized RSVP link to respond.
           </p>
@@ -676,7 +731,6 @@ const GALLERY_IMAGES = [
 // ===== HERO SLIDESHOW =====
 const heroEl = document.getElementById("hero-bg");
 let heroIndex = 0;
-let userInteracted = false;
 
 heroEl.style.backgroundImage = `url('${HERO_IMAGES[0]}')`;
 
@@ -685,13 +739,6 @@ function showHero(index) {
   setTimeout(() => {
     heroEl.style.backgroundImage = `url('${HERO_IMAGES[index]}')`;
     heroEl.style.opacity = 1;
-    document.querySelectorAll(".film-frame").forEach((f, i) => {
-      f.classList.toggle("active", i === index);
-    });
-    const activeFrame = document.querySelector(".film-frame.active");
-    if (activeFrame) {
-      activeFrame.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-    }
   }, 400);
 }
 
@@ -699,10 +746,8 @@ showHero(heroIndex);
 
 if (HERO_IMAGES.length > 1) {
   setInterval(() => {
-    if (!userInteracted) {
-      heroIndex = (heroIndex + 1) % HERO_IMAGES.length;
-      showHero(heroIndex);
-    }
+    heroIndex = (heroIndex + 1) % HERO_IMAGES.length;
+    showHero(heroIndex);
   }, 5000);
 }
 
@@ -801,6 +846,8 @@ function doSubmit() {
   var attending = attendBtn ? attendBtn.dataset.val : 'yes';
   var gc = document.getElementById('rsvp-guests');
   var count = gc ? parseInt(gc.value) : 1;
+
+  if (attending === 'no') count = 0;
 
   var plusOnes = [];
   for (var i = 2; i <= count; i++) {
@@ -912,24 +959,6 @@ function countdown() {
 // ===== INIT =====
 window.addEventListener('DOMContentLoaded', () => {
   loadGuestFromURL();
-
-  // Film strip (hero image selector, hidden on mobile)
-  var filmStrip = document.getElementById('film-strip');
-  if (filmStrip) {
-    HERO_IMAGES.forEach((src, index) => {
-      var frame = document.createElement('div');
-      frame.className = 'film-frame';
-      var img = document.createElement('img');
-      img.src = src;
-      frame.appendChild(img);
-      frame.onclick = () => {
-        heroIndex = index;
-        userInteracted = true;
-        showHero(heroIndex);
-      };
-      filmStrip.appendChild(frame);
-    });
-  }
 
   // Scroll reveal
   var observer = new IntersectionObserver((entries) => {
