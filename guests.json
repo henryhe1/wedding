@@ -17,7 +17,7 @@
   "xzpbi": {
     "firstName": "Angela",
     "lastName": "Zhu",
-    "maxGuests": 2
+    "maxGuests": 1
   },
   "9grac": {
     "firstName": "Andrew",
@@ -42,7 +42,7 @@
   "lkmse": {
     "firstName": "Forrest",
     "lastName": "Lin",
-    "maxGuests": 2
+    "maxGuests": 1
   },
   "rpd6h": {
     "firstName": "Matthew",
@@ -62,7 +62,12 @@
   "pzis6": {
     "firstName": "Susie",
     "lastName": "Liu",
-    "maxGuests": 2
+    "maxGuests": 1
+  },
+  "k4v8d": {
+    "firstName": "Richard",
+    "lastName": "Du",
+    "maxGuests": 1
   },
   "jn9k0": {
     "firstName": "Omar",
@@ -79,6 +84,11 @@
     "lastName": "Mchaina",
     "maxGuests": 1
   },
+  "m2q7x": {
+    "firstName": "Irene",
+    "lastName": "Ying",
+    "maxGuests": 1
+  },
   "zolkr": {
     "firstName": "Sarah",
     "lastName": "Zhou",
@@ -89,15 +99,10 @@
     "lastName": "Ho",
     "maxGuests": 2
   },
-  "xf6g4": {
-    "firstName": "Edward",
-    "lastName": "Feng",
-    "maxGuests": 2
-  },
-  "izdg0": {
+  "t9w3b": {
     "firstName": "David",
     "lastName": "Shin",
-    "maxGuests": 2
+    "maxGuests": 1
   },
   "cs78e": {
     "firstName": "Nivedh",
@@ -109,11 +114,6 @@
     "lastName": "Hurlington",
     "maxGuests": 2
   },
-  "xjoow": {
-    "firstName": "John",
-    "lastName": "Kim",
-    "maxGuests": 2
-  },
   "5ygkd": {
     "firstName": "Boshen",
     "lastName": "Cui",
@@ -122,7 +122,7 @@
   "qfc9g": {
     "firstName": "Gugu",
     "lastName": "",
-    "maxGuests": 2
+    "maxGuests": 5
   },
   "x74al": {
     "firstName": "Mabel",
@@ -214,10 +214,15 @@
     "lastName": "",
     "maxGuests": 2
   },
+  "h6c1n": {
+    "firstName": "Yan Yan",
+    "lastName": "",
+    "maxGuests": 4
+  },
   "mmbgs": {
     "firstName": "Erika",
     "lastName": "Ty",
-    "maxGuests": 4
+    "maxGuests": 5
   },
   "42i6b": {
     "firstName": "Katharine",
@@ -272,16 +277,11 @@
   "xavvz": {
     "firstName": "Kelsey",
     "lastName": "MacEachern",
-    "maxGuests": 1
+    "maxGuests": 2
   },
   "0kuex": {
     "firstName": "Zainab",
     "lastName": "Al Maqrashi",
-    "maxGuests": 1
-  },
-  "ehu38": {
-    "firstName": "Abdulrahman",
-    "lastName": "Jad",
     "maxGuests": 1
   },
   "bc86x": {
@@ -289,30 +289,30 @@
     "lastName": "Saini",
     "maxGuests": 2
   },
+  "e5r0j": {
+    "firstName": "Kristine",
+    "lastName": "Confalone",
+    "maxGuests": 2
+  },
+  "z8y4u": {
+    "firstName": "David",
+    "lastName": "Weirchigroch",
+    "maxGuests": 1
+  },
   "s0g4s": {
     "firstName": "Daniel",
     "lastName": "Lazzam",
     "maxGuests": 2
   },
-  "61anq": {
-    "firstName": "Suraj",
-    "lastName": "Gopinathbirla",
-    "maxGuests": 1
-  },
   "cfb15": {
     "firstName": "Angela",
     "lastName": "Ma",
-    "maxGuests": 1
+    "maxGuests": 2
   },
   "f7foc": {
     "firstName": "Angela",
     "lastName": "Li",
-    "maxGuests": 1
-  },
-  "3yn0a": {
-    "firstName": "Esai",
-    "lastName": "Bishop",
-    "maxGuests": 1
+    "maxGuests": 2
   },
   "4akj3": {
     "firstName": "Sureka",
@@ -322,7 +322,7 @@
   "5jmvu": {
     "firstName": "Peter",
     "lastName": "Youssef",
-    "maxGuests": 2
+    "maxGuests": 1
   },
   "ibk2c": {
     "firstName": "Sagar",
@@ -332,6 +332,11 @@
   "qv16y": {
     "firstName": "Jasper",
     "lastName": "Ho",
+    "maxGuests": 2
+  },
+  "b3l9f": {
+    "firstName": "Mr. Khan",
+    "lastName": "",
     "maxGuests": 2
   }
 }
