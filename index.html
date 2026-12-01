@@ -630,11 +630,11 @@ p.photo-credit a:hover {
               <div class="field-group"><label>Last Name</label><input type="text" id="rsvp-lname" placeholder="Last name"></div>
             </div>
             <div class="field-group"><label>Email</label><input type="email" id="rsvp-email" placeholder="you@email.com"></div>
-            <div class="field-group"><label>Dietary restrictions or allergies</label><input type="text" id="rsvp-dietary" placeholder="Any restrictions or allergies?"></div>
+            <div class="field-group"><label>Dietary requirements</label><input type="text" id="rsvp-dietary" placeholder="Any restrictions or allergies?"></div>
             <div id="plus-ones-wrap"></div>
             <div class="field-group">
               <label>Additional comments · <span style="color:var(--amber-dim)">其他留言</span></label>
-              <textarea id="rsvp-message" placeholder="A wish, a memory, or just hello... 一個祝福、一段回憶，或只是一聲問候..."></textarea>
+              <textarea id="rsvp-message" placeholder=""></textarea>
             </div>
           </div>
           <button class="submit-btn" onclick="doSubmit()">Send RSVP &nbsp;→</button>
@@ -816,7 +816,7 @@ function updatePlusOnes() {
         '</div>' +
         '<div class="field-row">' +
           '<div class="field-group"><label>Email</label><input type="email" id="po-email-' + n + '" placeholder="their@email.com"></div>' +
-          '<div class="field-group"><label>Dietary restrictions or allergies</label><input type="text" id="po-dietary-' + n + '" placeholder="Any restrictions or allergies?"></div>' +
+          '<div class="field-group"><label>Dietary requirements</label><input type="text" id="po-dietary-' + n + '" placeholder="Any restrictions or allergies?"></div>' +
         '</div>' +
       '</div>';
     wrap.appendChild(card);
