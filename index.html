@@ -549,7 +549,7 @@ p.photo-credit a:hover {
         </div>
         <div class="travel-card">
           <h3>Stay</h3>
-          <p>The Pearle Hotel and the Waterfront Hotel Burlington are great options for guests who need accomodations.</p>
+          <p>The Pearle Hotel and the Waterfront Hotel Burlington are great options for guests who need accommodations.</p>
         </div>
       </div>
     </div>
@@ -591,9 +591,9 @@ p.photo-credit a:hover {
         </div>
 
         <div class="travel-card">
-          <h3>Alleries and dietary restrictions</h3>
+          <h3>Allergies and dietary restrictions</h3>
           <p>Please indicate this on the RSVP form. A menu with selections will be provided. </p>
-          <p class="zh-small">建議穿著雞尾酒會服裝，盡情打扮慶祝吧！</p>
+          <p class="zh-small">請在回覆表格中註明過敏及飲食限制。我們會提供附有選項的菜單。</p>
         </div>
 
       </div>
@@ -626,19 +626,14 @@ p.photo-credit a:hover {
           <div id="attending-fields">
             <p style="font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--amber);margin-bottom:1.25rem;">Your details</p>
             <div class="field-row">
-              <div class="field-group"><label>First Name</label><input type="text" id="rsvp-fname" placeholder="Henry"></div>
-              <div class="field-group"><label>Last Name</label><input type="text" id="rsvp-lname" placeholder="Chan"></div>
+              <div class="field-group"><label>First Name</label><input type="text" id="rsvp-fname" placeholder="First name"></div>
+              <div class="field-group"><label>Last Name</label><input type="text" id="rsvp-lname" placeholder="Last name"></div>
             </div>
-            <div class="field-row">
-              <div class="field-group"><label>Email</label><input type="email" id="rsvp-email" placeholder="you@email.com"></div>
-              <div class="field-group"><label>Number of guests attending</label>
-                <select id="rsvp-guests" onchange="updatePlusOnes()"><option value="1">1 — just me</option></select>
-              </div>
-            </div>
-            <div class="field-group"><label>Dietary requirements</label><input type="text" id="rsvp-dietary" placeholder="Vegetarian, allergies, etc."></div>
+            <div class="field-group"><label>Email</label><input type="email" id="rsvp-email" placeholder="you@email.com"></div>
+            <div class="field-group"><label>Dietary restrictions or allergies</label><input type="text" id="rsvp-dietary" placeholder="Any restrictions or allergies?"></div>
             <div id="plus-ones-wrap"></div>
             <div class="field-group">
-              <label>A note for us · <span style="color:var(--amber-dim)">給我們的一則小訊息。</span></label>
+              <label>Additional comments · <span style="color:var(--amber-dim)">其他留言</span></label>
               <textarea id="rsvp-message" placeholder="A wish, a memory, or just hello... 一個祝福、一段回憶，或只是一聲問候..."></textarea>
             </div>
           </div>
@@ -777,20 +772,10 @@ function loadGuestFromURL() {
 
       var fn = document.getElementById('rsvp-fname');
       var ln = document.getElementById('rsvp-lname');
-      var gc = document.getElementById('rsvp-guests');
 
-      if (fn) { fn.value = g.firstName; fn.readOnly = true; fn.style.opacity = '0.6'; }
-      if (ln) { ln.value = g.lastName;  ln.readOnly = true; ln.style.opacity = '0.6'; }
-
-      if (gc) {
-        gc.innerHTML = '';
-        var max = g.maxGuests || 1;
-        gc.options[0] = new Option('1 — just me', '1');
-        for (var i = 2; i <= max; i++) {
-          gc.options[gc.options.length] = new Option(i + ' guests', String(i));
-        }
-        if (max === 1) { gc.disabled = true; gc.style.opacity = '0.6'; }
-      }
+      // Lock names only when they exist; blank names stay editable
+      if (fn) { fn.value = g.firstName || ''; if (g.firstName) { fn.readOnly = true; fn.style.opacity = '0.6'; } }
+      if (ln) { ln.value = g.lastName || '';  if (g.lastName)  { ln.readOnly = true; ln.style.opacity = '0.6'; } }
 
       updatePlusOnes();
     })
@@ -807,43 +792,65 @@ function setAttend(el, val) {
 }
 
 function updatePlusOnes() {
-  var gc = document.getElementById('rsvp-guests');
-  var count = gc ? parseInt(gc.value) : 1;
   var wrap = document.getElementById('plus-ones-wrap');
-  if (!wrap) return;
+  if (!wrap || !currentGuest) return;
   wrap.innerHTML = '';
-  for (var i = 2; i <= count; i++) {
+  var extra = (currentGuest.maxGuests || 1) - 1;
+  var prefill = currentGuest.additionalGuests || [];
+  for (var i = 0; i < extra; i++) {
+    var p = prefill[i] || {};
+    var n = i + 2;
     var card = document.createElement('div');
+    card.id = 'po-card-' + n;
     card.style.cssText = 'border:1px solid #2a2820;padding:1.5rem;margin-bottom:1.25rem;';
     card.innerHTML =
-      '<p style="font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--amber);margin-bottom:1.25rem;">Guest ' + i + '</p>' +
-      '<div class="field-row" style="margin-bottom:1.25rem;">' +
-        '<div class="field-group"><label>First Name</label><input type="text" id="po-fname-' + i + '" placeholder="First name"></div>' +
-        '<div class="field-group"><label>Last Name</label><input type="text" id="po-lname-' + i + '" placeholder="Last name"></div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">' +
+        '<p style="font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--amber);">Guest ' + n + '</p>' +
+        '<label style="display:flex;align-items:center;gap:0.5rem;font-size:0.6rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);cursor:pointer;">' +
+          '<input type="checkbox" id="po-attend-' + n + '" checked onchange="togglePlusOne(' + n + ')" style="width:auto;accent-color:#c8943a;"> Attending</label>' +
       '</div>' +
-      '<div class="field-row">' +
-        '<div class="field-group"><label>Email</label><input type="email" id="po-email-' + i + '" placeholder="their@email.com"></div>' +
-        '<div class="field-group"><label>Dietary requirements</label><input type="text" id="po-dietary-' + i + '" placeholder="Any restrictions?"></div>' +
+      '<div id="po-fields-' + n + '">' +
+        '<div class="field-row" style="margin-bottom:1.25rem;">' +
+          '<div class="field-group"><label>First Name</label><input type="text" id="po-fname-' + n + '" placeholder="First name"></div>' +
+          '<div class="field-group"><label>Last Name</label><input type="text" id="po-lname-' + n + '" placeholder="Last name"></div>' +
+        '</div>' +
+        '<div class="field-row">' +
+          '<div class="field-group"><label>Email</label><input type="email" id="po-email-' + n + '" placeholder="their@email.com"></div>' +
+          '<div class="field-group"><label>Dietary restrictions or allergies</label><input type="text" id="po-dietary-' + n + '" placeholder="Any restrictions or allergies?"></div>' +
+        '</div>' +
       '</div>';
     wrap.appendChild(card);
+    document.getElementById('po-fname-' + n).value = p.firstName || '';
+    document.getElementById('po-lname-' + n).value = p.lastName || '';
   }
+}
+
+function togglePlusOne(n) {
+  var on = document.getElementById('po-attend-' + n).checked;
+  var f = document.getElementById('po-fields-' + n);
+  if (f) f.style.opacity = on ? '1' : '0.35';
 }
 
 function doSubmit() {
   var attendBtn = document.querySelector('.attend-opt.on');
   var attending = attendBtn ? attendBtn.dataset.val : 'yes';
-  var gc = document.getElementById('rsvp-guests');
-  var count = gc ? parseInt(gc.value) : 1;
-
-  if (attending === 'no') count = 0;
+  var extra = currentGuest ? (currentGuest.maxGuests || 1) - 1 : 0;
 
   var plusOnes = [];
-  for (var i = 2; i <= count; i++) {
+  var count = attending === 'yes' ? 1 : 0;
+  for (var n = 2; n <= extra + 1; n++) {
+    var box = document.getElementById('po-attend-' + n);
+    var going = attending === 'yes' && box && box.checked;
+    var fname = (document.getElementById('po-fname-' + n) || {}).value || '';
+    var lname = (document.getElementById('po-lname-' + n) || {}).value || '';
+    if (!going && !fname && !lname) continue; // unused, unnamed slot
+    if (going) count++;
     plusOnes.push({
-      firstName: (document.getElementById('po-fname-' + i) || {}).value || '',
-      lastName:  (document.getElementById('po-lname-' + i) || {}).value || '',
-      email:     (document.getElementById('po-email-' + i) || {}).value || '',
-      dietary:   (document.getElementById('po-dietary-' + i) || {}).value || ''
+      firstName: fname,
+      lastName:  lname,
+      email:     (document.getElementById('po-email-' + n) || {}).value || '',
+      dietary:   (document.getElementById('po-dietary-' + n) || {}).value || '',
+      attending: going ? 'yes' : 'no'
     });
   }
 
