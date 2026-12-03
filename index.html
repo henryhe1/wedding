@@ -773,10 +773,8 @@ function loadGuestFromURL() {
       var fn = document.getElementById('rsvp-fname');
       var ln = document.getElementById('rsvp-lname');
 
-      // Lock names only when they exist; blank names stay editable
-      if (fn) { fn.value = g.firstName || ''; if (g.firstName) { fn.readOnly = true; fn.style.opacity = '0.6'; } }
-      if (ln) { ln.value = g.lastName || '';  if (g.lastName)  { ln.readOnly = true; ln.style.opacity = '0.6'; } }
-
+      if (fn) fn.value = g.firstName || '';
+      if (ln) ln.value = g.lastName || '';
       updatePlusOnes();
     })
     .catch(() => {
