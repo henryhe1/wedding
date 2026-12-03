@@ -298,15 +298,11 @@
   "mnd95": {
     "firstName": "Percie",
     "lastName": "Tong",
-    "maxGuests": 5,
+    "maxGuests": 4,
     "additionalGuests": [
       {
         "firstName": "Sandy",
         "lastName": "Richardson"
-      },
-      {
-        "firstName": "Percie",
-        "lastName": "Tong"
       },
       {
         "firstName": "Bailey",
