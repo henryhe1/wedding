@@ -271,6 +271,10 @@ p.photo-credit a:hover {
   color: var(--amber);
 }
 
+/* ======== CAL BUTTONS ======== */
+.cal-buttons{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.5rem;}
+.cal-buttons .submit-btn{text-decoration:none;display:inline-block;}
+@media(max-width:600px){.cal-buttons{flex-direction:column;}}
 
 /* ====== COUNTDOWN ====== */
 .hero-countdown{
@@ -485,7 +489,7 @@ p.photo-credit a:hover {
       </div>
       <div>
         <div class="schedule-row">
-          <span class="sched-time">4:00 pm</span>
+          <span class="sched-time">4:30 pm</span>
           <div class="sched-info">
             <h3>Guest Arrival</h3>
             <p class="sched-zh">賓客到達 · 請入座</p>
@@ -520,6 +524,13 @@ p.photo-credit a:hover {
           </div>
         </div>
       </div>
+      <div class="cal-buttons">
+        <a class="submit-btn" href="wedding.ics" download="Sabrina-Henry-Wedding.ics">Apple / Outlook (.ics)</a>
+        <a class="submit-btn" target="_blank" rel="noopener"
+          href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sabrina+%26+Henry%27s+Wedding&dates=20270605T163000/20270606T000000&ctz=America/Toronto&location=The+Pearle+Hotel+%26+Spa%2C+3+Elizabeth+St%2C+Burlington%2C+ON+L7R+0G3&details=Guest+arrival+4%3A30+pm%2C+ceremony+5%3A00+pm%2C+cocktails+5%3A30+pm%2C+dinner+7%3A00+pm.+Cocktail+attire.%0A%0ADetails%3A+https%3A%2F%2Fhenryhe.me%2Fwedding">
+          Google Calendar
+        </a>
+      </div>
     </div>
   </div>
 </section>
@@ -538,6 +549,9 @@ p.photo-credit a:hover {
         <div class="travel-card">
           <h3>The Venue</h3>
           <p>The Pearle Hotel & Spa<br>3 Elizabeth St<br>Burlington, ON L7R 0G3</p>
+          <p>
+            <a href="https://www.google.com/maps/search/?api=1&query=The+Pearle+Hotel+%26+Spa+3+Elizabeth+St+Burlington+ON" target="_blank" rel="noopener" style="color:var(--amber);">Open in Google Maps</a>
+          </p>
         </div>
         <div class="travel-card">
           <h3>By Car</h3>
@@ -574,13 +588,13 @@ p.photo-credit a:hover {
         </div>
         <div class="travel-card">
           <h3>What time should I arrive?</h3>
-          <p>Doors open at 4:00 pm and the ceremony begins at 5:00 pm. Please arrive early enough to find your seat in the ceremony hall.</p>
-          <p class="zh-small">下午4:00開始入場，儀式於下午5:00開始。請提早到達並入座。</p>
+          <p>Doors open at 4:30 pm and the ceremony begins at 5:00 pm. Please arrive early enough to find your seat in the ceremony hall.</p>
+          <p class="zh-small">下午4:30開始入場，儀式於下午5:00開始。請提早到達並入座。</p>
         </div>
         <div class="travel-card">
           <h3>Where do I park?</h3>
           <p>Valet parking is available at the Pearle hotel. This is also a paid lot across the street as well as street parking available. </p>
-          <p class="zh-small">酒店設有代客泊車及自助停車服務。</p>
+          <p class="zh-small"></p>
         </div>
         
         <div class="travel-card">
@@ -598,7 +612,7 @@ p.photo-credit a:hover {
         <div class="travel-card">
           <h3>What should I wear?</h3>
           <p>Cocktail attire. We ask that, if possible, please avoid wearing white. </p>
-          <p class="zh-small">建議穿著雞尾酒會服裝，盡情打扮慶祝吧！</p>
+          <p class="zh-small"></p>
         </div>
 
         <div class="travel-card">
@@ -608,15 +622,9 @@ p.photo-credit a:hover {
         </div>
         
         <div class="travel-card">
-          <h3>Can I take photos?</h3>
-          <p>Photos are more than welcome during the cocktail and reception, but please leave </p>
-          <p class="zh-small"></p>
-        </div>
-
-        <div class="travel-card">
           <h3>Is there a gift registry?</h3>
           <p>Your presence at our wedding is the greatest gift. If you are considering a gift, a monetary contribution toward our future together would be sincerely appreciated. </p>
-          <p class="zh-small">請在回覆表格中註明過敏及飲食限制。我們會提供附有選項的菜單。</p>
+          <p class="zh-small"></p>
         </div>
 
         <div class="travel-card">
@@ -673,6 +681,13 @@ p.photo-credit a:hover {
           <h3>Thank you.</h3>
           <p>We've received your RSVP and can't wait to celebrate with you.</p>
           <p class="zh">謝謝您！我們期待與您共同慶祝這美好的一天。</p>
+            <div class="cal-buttons">
+              <a class="submit-btn" href="wedding.ics" download="Sabrina-Henry-Wedding.ics">Apple / Outlook (.ics)</a>
+              <a class="submit-btn" target="_blank" rel="noopener"
+                href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Sabrina+%26+Henry%27s+Wedding&dates=20270605T163000/20270606T000000&ctz=America/Toronto&location=The+Pearle+Hotel+%26+Spa%2C+3+Elizabeth+St%2C+Burlington%2C+ON+L7R+0G3&details=Guest+arrival+4%3A30+pm%2C+ceremony+5%3A00+pm%2C+cocktails+5%3A30+pm%2C+dinner+7%3A00+pm.+Cocktail+attire.%0A%0ADetails%3A+https%3A%2F%2Fhenryhe.me%2Fwedding">
+                Google Calendar
+              </a>
+            </div>
         </div>
       </div>
     </div>
