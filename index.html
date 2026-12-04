@@ -177,6 +177,13 @@ section.active{display:block;}
 /* ====== RSVP ====== */
 .rsvp-wrap{max-width:560px;margin:0 auto;text-align:left;}
 #rsvp-blocked{text-align:center;}
+#rsvp-loading{display:none;text-align:center;padding:3rem 0;}
+#rsvp-loading p{
+  font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--muted);animation:pulse 1.8s ease-in-out infinite;
+}
+#rsvp-loading.slow p{animation:none;letter-spacing:0.12em;line-height:1.9;}
+#rsvp-loading a{color:var(--amber);text-decoration:none;}
 .attend-toggle{display:flex;gap:1px;background:var(--border);margin-bottom:2.5rem;}
 .attend-opt{
   flex:1;padding:1rem;border:none;background:var(--surface);
@@ -293,6 +300,7 @@ p.photo-credit a:hover {
 
 
 /* ====== ANIMATIONS ====== */
+@keyframes pulse{0%,100%{opacity:0.35;}50%{opacity:1;}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
 
 /* ====== REVEAL ON SCROLL ====== */
@@ -648,6 +656,9 @@ p.photo-credit a:hover {
         <img src="images/story2.jpg">
       </div>
       <div class="rsvp-wrap">
+        <div id="rsvp-loading">
+          <p id="rsvp-loading-text">Finding your invitation&hellip;</p>
+        </div>
         <div id="rsvp-blocked" style="display:none;">
           <p style="color:var(--amber); font-size:0.85rem;">
             Please use your personalized RSVP link to respond.
@@ -793,15 +804,31 @@ function loadGuestFromURL() {
   var id = params.get('id');
   var form = document.getElementById('rsvp-form');
   var blocked = document.getElementById('rsvp-blocked');
+  var loading = document.getElementById('rsvp-loading');
 
   if (!id) {
     if (blocked) blocked.style.display = 'block';
     return;
   }
 
+  // Loading message, with a gentle fallback if the sheet is slow to respond
+  if (loading) loading.style.display = 'block';
+  var slowTimer = setTimeout(function() {
+    if (!loading) return;
+    loading.classList.add('slow');
+    document.getElementById('rsvp-loading-text').innerHTML =
+      'Taking longer than usual &mdash; please refresh, or email us at ' +
+      '<a href="mailto:sabplushen@gmail.com">sabplushen@gmail.com</a>';
+  }, 10000);
+  function doneLoading() {
+    clearTimeout(slowTimer);
+    if (loading) loading.style.display = 'none';
+  }
+
   fetch(APPS_SCRIPT_URL + '?id=' + encodeURIComponent(id))
     .then(r => r.json())
     .then(res => {
+      doneLoading();
       var g = res && res.guest;
       if (!g) {
         if (blocked) blocked.style.display = 'block';
@@ -823,6 +850,7 @@ function loadGuestFromURL() {
       updatePlusOnes();
     })
     .catch(() => {
+      doneLoading();
       if (blocked) blocked.style.display = 'block';
     });
 }
