@@ -586,3 +586,55 @@ function fillMissingIdsAndLinks() {
   sheet.getRange(2, 1, data.length, 1).setNumberFormat("@").setValues(data.map(function(r) { return [r[0]]; }));
   sheet.getRange(2, linkCol, data.length, 1).setValues(data.map(function(r) { return [r[linkCol - 1]]; }));
 }
+
+// =====================================================================
+// DELIVERABILITY TEST: no links, no images, no buttons
+// =====================================================================
+var TEST_RECIPIENT = "bigpenguinsax@gmail.com";   // the friend whose spam folder caught it
+
+//bigpenguinsax@gmail.com
+
+function testPlain() { sendNoLinksTest_(false); }   // run this first
+function testStyledNoLinks() { sendNoLinksTest_(true); }   // run this second
+
+function sendNoLinksTest_(styled) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var party = [
+    { first: "Test", last: "Guest", dietary: "" }
+  ];
+  var greeting = "Thank you for your response, Test.";
+  var intro = "Keep this email for reference. We are so happy you can celebrate with us on June 5, 2027 at The Pearle Hotel in Burlington. Guests arrive at 4:30 pm and the ceremony begins at 5:00 pm.";
+  var type = styled ? "TEST styled no links" : "TEST plain no links";
+
+  // Plain text only: no URLs and no email addresses, since mail clients auto-link both
+  var text = [
+    greeting,
+    intro,
+    "",
+    "YOUR RESPONSE",
+    "Attending: Joyfully accept",
+    "Party of 1: Test Guest",
+    "",
+    "If you need to change anything, just reply to this email."
+  ].join("\n");
+
+  var opts = { name: SENDER_NAME };
+  if (styled) {
+    var inner =
+      namesRow("RSVP confirmed", true) +
+      thankYouRow(greeting, intro) +
+      sectionHeadingRow("Your response") +
+      detailRows([["Attending", "Joyfully accept"], ["Party of 1", "Test Guest"]]) +
+      noteRow("If you need to change anything, just reply to this email.");
+    var html = emailShell("Your RSVP is confirmed.", inner).replace(/<link[^>]*>/, "");
+    // The shell's footer is not used here, so the HTML contains no <a> tags or <img> tags
+    opts.htmlBody = html;
+  }
+
+  try {
+    GmailApp.sendEmail(TEST_RECIPIENT, "[TEST] RSVP confirmed \u00b7 Sabrina & Henry", text, opts);
+    logMail(ss, "test", TEST_RECIPIENT, type, "sent");
+  } catch (err) {
+    logMail(ss, "test", TEST_RECIPIENT, type, "ERROR: " + err);
+  }
+}
